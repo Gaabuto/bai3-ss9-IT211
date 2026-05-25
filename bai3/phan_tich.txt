@@ -1,0 +1,25 @@
+
+
+Ví dụ dùng dấu +:
+
+logger.info("SP: " + productId + ", SL: " + qty);
+
+Java sẽ nối chuỗi trước khi truyền vào logger.
+
+Dù mức log INFO bị tắt thì hệ thống vẫn phải:
+- tạo object String mới
+- nối chuỗi
+- tốn bộ nhớ và CPU
+
+---
+
+Ví dụ dùng Parameterized Logging:
+
+logger.info("SP: {}, SL: {}", productId, qty);
+
+Logger chỉ format chuỗi khi mức log INFO được bật.
+
+Nếu INFO bị tắt:
+- không nối chuỗi
+- không tạo String dư thừa
+- tối ưu hiệu năng hơn
